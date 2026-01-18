@@ -438,7 +438,7 @@
             if(!r) return;
             const music = document.getElementById('bgMusic');
             music.src = r.music;
-            music.play();
+            music.play().catch(e => console.log("Music play blocked by browser"));
 
             document.getElementById('shareBtn').onclick = () => {
                 const text = `היי! תראו איזה מתכון מדהים למשפחת בראון: *${r.title}* של ${r.author}. מצרכים: ${r.ingredients.substring(0,100)}...`;
@@ -508,5 +508,4 @@
         initWeekly();
     </script>
 </body>
-
 </html>
