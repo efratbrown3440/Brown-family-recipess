@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מתכוני משפחת בראון</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;400;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #000000;
+            --card-bg: #1a1a1a;
+            --text-color: #ffffff;
+            --pencil-font: 'Amatic SC', cursive;
+        }
+
+        body.light-mode {
+            --dark: #ffffff;
+            --card-bg: #eeeeee;
+            --text-color: #000000;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-color);
+            margin: 0;
+            transition: 0.3s;
+        }
+
+        .hero-section {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 5px solid var(--gold);
+            position: relative;
+        }
+
+        .hero-title {
+            color: white;
+            text-align: center;
+            font-family: var(--pencil-font);
+            font-size: 85px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.9);
+            background: rgba(0,0,0,0.4);
+            padding: 20px 50px;
+            border-radius: 15px;
+        }
+
+        .top-nav {
+            background: #000;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .search-container input {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--gold);
+            background: #111;
+            color: white;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .settings-btn-top {
+            font-size: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .settings-btn-top:hover { transform: rotate(45deg); }
+
+        .category-bar {
+            background: #0b0b0b;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cat-link {
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: var(--pencil-font);
+            font-size: 28px;
+            transition: 0.2s;
+        }
+        .cat-link:hover { color: var(--gold); }
+
+        .weekly-special {
+            background: var(--gold);
+            color: black;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            animation: bounce 2.5s infinite;
+            cursor: pointer;
+            position: relative;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .recipe-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            cursor: pointer;
+        }
+
+        .recipe-card img { width: 100%; height: 250px; object-fit: cover; }
+
+        .hover-summary {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 250px;
+            background: rgba(0,0,0,0.85);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            text-align: center;
+            opacity: 0;
+            transition: 0.4s;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .recipe-card:hover .hover-summary { opacity: 1; }
+
+        .recipe-info { padding: 20px; }
+        .recipe-info h3 { margin: 0; font-family: var(--pencil-font); font-size: 32px; color: var(--gold); }
+        .card-summary-text { font-size: 15px; margin-top: 8px; opacity: 0.9; line-height: 1.4; }
+
+        .screen { display: none; padding: 40px; }
+        .screen.active { display: block; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+
+        .modal-box {
+            background: #1a1a1a;
+            padding: 40px;
+            border: 2px solid var(--gold);
+            width: 90%; max-width: 500px;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        input, textarea, select {
+            width: 100%; padding: 12px; margin: 10px 0;
+            background: #000; border: 1px solid #444; color: white;
+            border-radius: 5px;
+        }
+
+        .btn-gold {
+            background: var(--gold); color: black; border: none;
+            padding: 15px; font-weight: bold; cursor: pointer; width: 100%;
+            font-size: 16px; border-radius: 5px;
+        }
+
+        #recipeFullView { background: var(--dark); min-height: 100vh; }
+        
+        .admin-lock {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body id="bodyTag">
+
+    <audio id="bgMusic" loop></audio>
+
+    <div class="top-nav">
+        <div class="search-container">
+            <input type="text" placeholder="חפש מתכון או רכיב..." onkeyup="searchRecipes(this.value)">
+        </div>
+        <div style="display:flex; align-items:center; gap:25px;">
+            <button class="btn-gold" style="width:auto; padding:8px 20px;" onclick="showScreen('addRecipeScreen')">+ הוסף מתכון</button>
+            <div class="settings-btn-top" onclick="showScreen('settingsScreen')">⚙️</div>
+        </div>
+    </div>
+
+    <div id="homeScreen" class="screen active" style="padding:0;">
+        <div class="hero-section">
+            <h1 class="hero-title">מתכוני משפחת בראון</h1>
+        </div>
+
+        <div class="weekly-special">
+            <span onclick="goToWeeklyRecipe()" id="weeklyText">⭐ מתכון השבוע: האסאדו המפורסם של אבא בראון - לחצו למתכון! ⭐</span>
+            <span class="admin-lock" onclick="updateWeeklySpecial()">🔒 עדכון סבתא</span>
+        </div>
+
+        <div class="category-bar">
+            <div class="cat-link" onclick="renderRecipes('הכל')">הכל</div>
+            <div class="cat-link" onclick="renderRecipes('בשרי')">בשרי</div>
+            <div class="cat-link" onclick="renderRecipes('חלבי')">חלבי</div>
+            <div class="cat-link" onclick="renderRecipes('פרווה')">פרווה</div>
+            <div class="cat-link" onclick="renderRecipes('מרקים')">מרקים</div>
+            <div class="cat-link" onclick="renderRecipes('עוגות')">עוגות</div>
+            <div class="cat-link" onclick="renderRecipes('מנות אחרונות')">מנות אחרונות</div>
+        </div>
+
+        <div id="recipeGrid" class="recipe-grid"></div>
+    </div>
+
+    <div id="settingsScreen" class="screen">
+        <div style="max-width:600px; margin:auto; background:var(--card-bg); padding:40px; border-radius:15px; border: 1px solid var(--gold);">
+            <h2 style="font-family: var(--pencil-font); font-size:50px; color:var(--gold);">⚙️ הגדרות תצוגה</h2>
+            <label>ערכת נושא:</label>
+            <select id="themePref" onchange="toggleTheme()">
+                <option value="dark">שחור יוקרתי (Dark)</option>
+                <option value="light">לבן נקי (Light)</option>
+            </select>
+            
+            <label>זמן המתנה בין שלבי הקראה (שניות):</label>
+            <input type="number" id="stepDelay" value="6">
+            
+            <label>מוזיקת רקע מועדפת:</label>
+            <select id="defaultMusic">
+                <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">ג'אז איטלקי רגוע</option>
+                <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">מנגינה כפרית שמחה</option>
+                <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">פסנתר קלאסי</option>
+            </select>
+
+            <button class="btn-gold" style="margin-top:20px;" onclick="showScreen('homeScreen')">שמור וחזור לבית</button>
+        </div>
+    </div>
+
+    <div id="addRecipeScreen" class="screen">
+        <div style="max-width:800px; margin:auto; background:var(--card-bg); padding:40px; border-radius:15px;">
+            <h2 style="font-family: var(--pencil-font); font-size:45px; color:var(--gold);">הוספת מתכון חדש למשפחה</h2>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                <input type="text" id="inTitle" placeholder="שם המתכון">
+                <input type="text" id="inAuthor" placeholder="מי הכין?">
+                <select id="inCat">
+                    <option value="בשרי">בשרי</option>
+                    <option value="חלבי">חלבי</option>
+                    <option value="פרווה">פרווה</option>
+                    <option value="מרקים">מרקים</option>
+                    <option value="עוגות">עוגות</option>
+                    <option value="מנות אחרונות">מנות אחרונות</option>
+                </select>
+                <div style="text-align:right;">
+                    <label style="font-size:12px; display:block;">העלאת תמונה מהמכשיר:</label>
+                    <input type="file" id="inImgFile" accept="image/*" style="font-size:12px;">
+                </div>
+            </div>
+            <textarea id="inSummary" style="height:60px;" placeholder="תקציר קצר (לריחוף עכבר)"></textarea>
+            <textarea id="inIngredients" style="height:120px;" placeholder="רשימת מצרכים (כל אחד בשורה חדשה)"></textarea>
+            <textarea id="inSteps" style="height:150px;" placeholder="אופן ההכנה המלא"></textarea>
+            
+            <label>מוזיקה שתתנגן במתכון זה:</label>
+            <select id="inMusic">
+                <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">רגוע</option>
+                <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3">קצבי</option>
+            </select>
+
+            <button class="btn-gold" style="margin-top:20px;" onclick="saveRecipe()">פרסם מתכון</button>
+            <button onclick="showScreen('homeScreen')" style="background:none; border:none; color:white; cursor:pointer; width:100%; margin-top:10px;">ביטול</button>
+        </div>
+    </div>
+
+    <div id="recipeViewScreen" class="screen">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <button class="btn-gold" style="width:auto;" onclick="closeRecipe()">← חזרה לרשימה</button>
+            <button class="btn-gold" style="width:auto; background:#25D366; color:white;" id="shareBtn">שתף בוואטסאפ 📱</button>
+        </div>
+        <div id="fullRecipeContent" style="max-width:900px; margin:30px auto; background:var(--card-bg); padding:30px; border-radius:20px;"></div>
+    </div>
+
+    <div id="authModal" class="modal-overlay">
+        <div class="modal-box">
+            <h2 style="font-family: var(--pencil-font); font-size:40px;">הצטרפו למשפחת בראון!</h2>
+            <p>הירשמו כדי לקבל מייל בכל פעם שסבתא מעלה מתכון חדש</p>
+            <input type="text" placeholder="שם מלא">
+            <input type="email" placeholder="כתובת אימייל">
+            <button class="btn-gold" onclick="closeModal()">אני רוצה להצטרף!</button>
+        </div>
+    </div>
+
+    <script>
+        let recipes = JSON.parse(localStorage.getItem('brown_recipes_v2')) || [
+            {id:101, title:"אסאדו ביין וירקות שורש", author:"אבא בראון", cat:"בשרי", summary:"נתח אסאדו נימוח שמתפרק מהעצם אחרי 8 שעות בתנור", ingredients:"2 קילו אסאדו, בקבוק יין אדום, גזרים, בצלים, סילאן, מלח פלפל", steps:"1. סוגרים את הבשר במחבת. 2. מניחים בתבנית עם הירקות והיין. 3. מכסים היטב ואופים ב-120 מעלות ללילה שלם.", img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600", likes:42, music:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", comments:["יצא מדהים!", "הבשר פשוט נמס"]},
+            {id:102, title:"פסטה רוזה ביתית", author:"אמא בראון", cat:"חלבי", summary:"הרוטב הסודי של אמא שכולם מבקשים בסוף הארוחה", ingredients:"פסטה פטוצ'יני, שמנת לבישול, רסק עגבניות, שום, בזיליקום טרי", steps:"מבשלים את הרוטב עד הסמכה ומערבבים עם הפסטה החמה.", img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600", likes:28, music:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", comments:[]},
+            {id:104, title:"עוגת גבינה אפויה", author:"סבתא בראון", cat:"עוגות", summary:"העוגה הגבוהה והלבנה שתמיד מצליחה", ingredients:"גבינה לבנה, שמנת חמוצה, ביצים, סוכר, תמצית וניל", steps:"מקציפים חלבונים בנפרד ומקפלים בעדינות. אופים בטורבו נמוך.", img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600", likes:55, music:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", comments:["אין על העוגות של סבתא"]}
+        ];
+
+        let weeklyConfig = JSON.parse(localStorage.getItem('brown_weekly')) || { 
+            text: "⭐ מתכון השבוע: האסאדו המפורסם של אבא בראון - לחצו למתכון! ⭐", 
+            recipeId: 101 
+        };
+
+        function initWeekly() {
+            document.getElementById('weeklyText').innerText = weeklyConfig.text;
+        }
+
+        function updateWeeklySpecial() {
+            const pass = prompt("שלום סבתא בראון, אנא הכניסי סיסמא לעדכון מתכון השבוע:");
+            if(pass === "123456") {
+                const newText = prompt("מה תרצי לכתוב בבאנר השבועי?", weeklyConfig.text);
+                const newId = prompt("מה מספר ה-ID של המתכון? (למשל 101, 102...)", weeklyConfig.recipeId);
+                if(newText && newId) {
+                    weeklyConfig = { text: newText, recipeId: parseInt(newId) };
+                    localStorage.setItem('brown_weekly', JSON.stringify(weeklyConfig));
+                    initWeekly();
+                }
+            } else {
+                alert("סיסמא שגויה. רק סבתא יכולה לשנות!");
+            }
+        }
+
+        function goToWeeklyRecipe() {
+            viewFullRecipe(weeklyConfig.recipeId);
+        }
+
+        setTimeout(() => { document.getElementById('authModal').style.display = 'flex'; }, 6000);
+
+        function closeModal() { document.getElementById('authModal').style.display = 'none'; }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function renderRecipes(filterCat = 'הכל') {
+            const grid = document.getElementById('recipeGrid');
+            grid.innerHTML = '';
+            recipes.forEach(r => {
+                if(filterCat === 'הכל' || r.cat === filterCat) {
+                    grid.innerHTML += `
+                        <div class="recipe-card" onclick="viewFullRecipe(${r.id})">
+                            <div class="hover-summary">${r.summary}</div>
+                            <img src="${r.img}">
+                            <div class="recipe-info">
+                                <h3>${r.title}</h3>
+                                <div class="card-summary-text"><b>רכיבים:</b> ${r.ingredients.substring(0,60)}...</div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:15px;">
+                                    <span style="font-size:18px;">❤️ ${r.likes}</span>
+                                    <small style="opacity:0.7;">שף: ${r.author} (מזהה: ${r.id})</small>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function searchRecipes(val) {
+            const filtered = recipes.filter(r => r.title.includes(val) || r.ingredients.includes(val));
+            const grid = document.getElementById('recipeGrid');
+            grid.innerHTML = '';
+            filtered.forEach(r => {
+                grid.innerHTML += `
+                    <div class="recipe-card" onclick="viewFullRecipe(${r.id})">
+                        <div class="hover-summary">${r.summary}</div>
+                        <img src="${r.img}">
+                        <div class="recipe-info">
+                            <h3>${r.title}</h3>
+                            <div class="card-summary-text">${r.ingredients.substring(0,60)}...</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function saveRecipe() {
+            const fileInput = document.getElementById('inImgFile');
+            let imgData = "https://images.unsplash.com/photo-1495195129352-aec325a55b65?w=600";
+            
+            if (fileInput.files && fileInput.files[0]) {
+                imgData = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.readAsDataURL(fileInput.files[0]);
+                });
+            }
+
+            const newR = {
+                id: Math.floor(Math.random() * 900) + 100,
+                title: document.getElementById('inTitle').value,
+                author: document.getElementById('inAuthor').value,
+                cat: document.getElementById('inCat').value,
+                summary: document.getElementById('inSummary').value,
+                ingredients: document.getElementById('inIngredients').value,
+                steps: document.getElementById('inSteps').value,
+                img: imgData,
+                music: document.getElementById('inMusic').value,
+                likes: 0,
+                comments: []
+            };
+            recipes.push(newR);
+            localStorage.setItem('brown_recipes_v2', JSON.stringify(recipes));
+            renderRecipes();
+            showScreen('homeScreen');
+        }
+
+        function viewFullRecipe(id) {
+            const r = recipes.find(x => x.id === id);
+            if(!r) return;
+            const music = document.getElementById('bgMusic');
+            music.src = r.music;
+            music.play();
+
+            document.getElementById('shareBtn').onclick = () => {
+                const text = `היי! תראו איזה מתכון מדהים למשפחת בראון: *${r.title}* של ${r.author}. מצרכים: ${r.ingredients.substring(0,100)}...`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            };
+
+            document.getElementById('fullRecipeContent').innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:start;">
+                    <h1 style="font-family:var(--pencil-font); font-size:60px; color:var(--gold); margin:0;">${r.title}</h1>
+                    <button class="btn-gold" style="width:auto;" onclick="addLike(${r.id})">❤️ אהבתי! (${r.likes})</button>
+                </div>
+                <p style="font-size:20px; margin-bottom:20px;"><b>השף/ית:</b> ${r.author}</p>
+                <img src="${r.img}" style="width:100%; height:400px; object-fit:cover; border-radius:15px; border:2px solid var(--gold);">
+                
+                <div style="display:grid; grid-template-columns: 1fr 2fr; gap:30px; margin-top:30px;">
+                    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:10px;">
+                        <h3 style="border-bottom:1px solid var(--gold);">מצרכים:</h3>
+                        <p style="white-space:pre-wrap; line-height:1.6;">${r.ingredients}</p>
+                    </div>
+                    <div>
+                        <h3 style="border-bottom:1px solid var(--gold);">אופן ההכנה:</h3>
+                        <p style="white-space:pre-wrap; line-height:1.6; font-size:18px;">${r.steps}</p>
+                    </div>
+                </div>
+
+                <div style="margin-top:40px; border-top:1px solid #444; padding-top:20px;">
+                    <button class="btn-gold" style="background:#ff4757; color:white; width:auto;" onclick="document.getElementById('bgMusic').pause()">🔇 הפסק מוזיקה</button>
+                    <h4>הערות המשפחה:</h4>
+                    <div id="commentsList">${r.comments.map(c => `<div style="background:#222; padding:10px; margin-bottom:5px; border-radius:5px;">💬 ${c}</div>`).join('')}</div>
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+                        <input type="text" id="newComment" placeholder="כתבו הערה למתכון...">
+                        <button class="btn-gold" style="width:100px;" onclick="addComment(${r.id})">שלח</button>
+                    </div>
+                </div>
+            `;
+            showScreen('recipeViewScreen');
+        }
+
+        function addComment(id) {
+            const text = document.getElementById('newComment').value;
+            if(!text) return;
+            const r = recipes.find(x => x.id === id);
+            r.comments.push(text);
+            localStorage.setItem('brown_recipes_v2', JSON.stringify(recipes));
+            viewFullRecipe(id);
+        }
+
+        function addLike(id) {
+            const r = recipes.find(x => x.id === id);
+            r.likes++;
+            localStorage.setItem('brown_recipes_v2', JSON.stringify(recipes));
+            viewFullRecipe(id);
+        }
+
+        function closeRecipe() {
+            document.getElementById('bgMusic').pause();
+            showScreen('homeScreen');
+            renderRecipes();
+        }
+
+        function toggleTheme() {
+            const theme = document.getElementById('themePref').value;
+            document.getElementById('bodyTag').className = (theme === 'light') ? 'light-mode' : '';
+        }
+
+        renderRecipes();
+        initWeekly();
+    </script>
+</body>
+</html>
