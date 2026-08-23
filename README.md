@@ -1,10 +1,10 @@
-# 🍳 Brown Family Recipes – AI-Assisted Web Application
+#  AI-Assisted Web Application
 
 A dynamic, interactive, and modern web application designed for managing, storing, and sharing family recipes. Beyond serving as a practical recipe manager, this project was developed as a case study in **effective AI-driven software engineering**—demonstrating how modern AI models can be leveraged as intelligent co-pilots to accelerate development while maintaining strict architectural standards, code quality, and security.
 
 ---
 
-## 📖 Table of Contents
+##  Table of Contents
 - [Project Vision & AI Methodology](#-project-vision--ai-methodology)
 - [Key Features](#-key-features)
 - [AI Collaboration & Best Practices](#-ai-collaboration--best-practices)
@@ -14,7 +14,7 @@ A dynamic, interactive, and modern web application designed for managing, storin
 
 ---
 
-## 🎯 Project Vision & AI Methodology
+##  Project Vision & AI Methodology
 
 Rather than relying on passive code generation, this project demonstrates a deliberate **Human-in-the-Loop** software development approach. AI tools were integrated into distinct phases of the development lifecycle to optimize efficiency while keeping full engineering control over the codebase:
 
@@ -24,30 +24,30 @@ Rather than relying on passive code generation, this project demonstrates a deli
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-### 🔍 Recipe Management & Filtering
+###  Recipe Management & Filtering
 * **Categorized Browsing:** Navigation across Meat, Dairy, Pareve, Soups, Cakes, and Desserts.
 * **Real-time Search:** Instant client-side filtering by recipe title or ingredients.
 * **Interactive UI:** Smooth card transitions and hover actions for quick previews.
 
-### 🛠️ Full Content Management (CRUD)
+###  Full Content Management (CRUD)
 * **Recipe Creation:** Form submission supporting local image uploads processed directly via `FileReader API`.
 * **Edit & Delete:** Full lifecycle management for existing recipes.
 * **Persistent Storage:** Browser-level data persistence managed through `localStorage`.
 
-### 🔊 Multimedia & Accessibility
+###  Multimedia & Accessibility
 * **Voice Assistant (Text-to-Speech):** Hands-free cooking assistant utilizing the native `Web Speech API`.
 * **Background Audio:** Contextual background music player with full play/mute controls.
 * **Social Sharing:** One-click WhatsApp sharing integration.
 
-### ⚙️ User Customization
+###  User Customization
 * **Dynamic Theme Switcher:** Dark and Light mode toggles powered by pure CSS Variables.
 * **Featured Recipe Banner:** Dedicated showcase section for featured dishes.
 
 ---
 
-## 🤖 AI Collaboration & Best Practices
+##  AI Collaboration & Best Practices
 
 | Development Phase | AI Co-Pilot Role | Engineering Control & Validation |
 | :--- | :--- | :--- |
@@ -56,14 +56,14 @@ Rather than relying on passive code generation, this project demonstrates a deli
 | **CSS & Responsive Layout** | Prototyping CSS Grid & Flexbox layouts | Cross-browser testing and theme variable optimization |
 | **Refactoring & Security** | Identifying potential state synchronization bugs | Validating client-side input safety and storage bounds |
 
-### 🔑 Key Takeaways on Effective AI Utilization
+###  Key Takeaways on Effective AI Utilization
 1. **Context Window Management:** Providing precise, modular prompts produced higher quality, production-ready code.
 2. **Verification & Testing Loop:** Every AI-assisted function underwent manual unit testing, execution tracing, and formatting.
 3. **Domain Ownership:** Core architectural choices (SPA pattern, state management, persistent storage) remained strictly developer-led.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+##  Tech Stack & Architecture
 
 ```text
 ├── index.html               # Semantic HTML5 markup, screen layouts, and modals
