@@ -1,63 +1,63 @@
-# 🍳 מתכוני משפחת בראון (Brown Family Recipes)
+# 🍳 Brown Family Recipes
 
-אפליקציית אינטרנט (Web Application) דינמית, אינטראקטיבית ומעוצבת לניהול, שמירה ושיתוף מתכונים משפחתיים. הפרויקט פותח תוך דגש על חוויית משתמש (UX) עשירה, ממשק מודרני ותומך ערכות נושא (Themes), שילוב מוזיקת רקע והקראת מתכונים קולית (Text-to-Speech).
+A dynamic, interactive, and modern web application designed for managing, storing, and sharing family recipes. Built with a strong focus on user experience (UX), a themeable user interface, background music integration, and voice-assisted recipe reading (Text-to-Speech).
 
-הפרויקט נבנה באמצעות שילוב מושכל של כלי AI להאצת תהליך הפיתוח, תוך שמירה על שליטה מלאה בארכיטקטורה ובאיכות הקוד.
-
----
-
-## 📖 תוכן עניינים
-- [תכונות מרכזיות](#-תכונות-מרכזיות)
-- [טכנולוגיות וכלים](#-טכנולוגיות-וכלים)
-- [ארכיטקטורת המערכת והממשק](#-ארכיטקטורת-המערכת-והממשק)
-- [מנגנונים מתקדמים בקוד](#-מנגנונים-מתקדמים-בקוד)
-- [התקנה והרצה](#-התקנה-והרצה)
-- [תכניות לפיתוח עתידי](#-תכניות-לפיתוח-עתידי)
+This project was developed leveraging AI-assisted workflows to accelerate development while maintaining complete control over software architecture, code quality, and feature design.
 
 ---
 
-## ✨ תכונות מרכזיות
-
-### 🔍 ניהול וסינון מתכונים
-* **סינון לפי קטגוריות:** חלוקה מובנית לבשרי, חלבי, פרווה, מרקים, עוגות ומנות אחרונות.
-* **מנגנון חיפוש בזמן אמת:** חיפוש מהיר לפי שם מתכון או רכיבים.
-* **כרטיסיות אינטראקטיביות:** תצוגת תקציר בלחיצה או ברחיפת עכבר (Hover).
-
-### 🛠️ ניהול תוכן מלא (CRUD Operations)
-* **הוספת מתכון חדש:** טופס מפורט הכולל העלאת תמונות מהמכשיר המקומי (`FileReader API`).
-* **עריכה ומחיקה:** אפשרות לעדכון פרטי מתכון קיים או הסרתו מספר המתכונים.
-* **אחסון מקומי (Persistence):** שמירת כל המתכונים והשינויים ב-`localStorage` לשמירה על המידע בין הפעלות.
-
-### 🔊 מולטימדיה וחוויית משתמש
-* **הקראה קולית (Text-to-Speech):** הקראת שלבי ההכנה והמצרכים בעברית באמצעות ה-`Web Speech API`.
-* **נגן מוזיקת רקע:** התאמת מוזיקת אווירה לכל מתכון עם אפשרות הפעלה/השתקה.
-* **שיתוף מהיר:** כפתור ייעודי לשיתוף המתכון ב-WhatsApp.
-* **מערכת תגובות ולייקים:** אפשרות לסימון "אהבתי" והוספת הערות משפחתיות לכל מתכון.
-
-### ⚙️ מנהל ואפשרויות תצוגה
-* **ערכות נושא (Dark / Light Mode):** מעבר דינמי בין מצב כהה יוקרתי למצב בהיר נקי בעזרת משתני CSS (`CSS Variables`).
-* **מתכון השבוע:** באנר מודגש עם מנגנון עדכון מוגן סיסמה.
+## 📖 Table of Contents
+- [Key Features](#-key-features)
+- [Tech Stack & Tools](#-tech-stack--tools)
+- [System Architecture](#-system-architecture)
+- [Advanced Technical Concepts](#-advanced-technical-concepts)
+- [Installation & Setup](#-installation--setup)
+- [Future Roadmap](#-future-roadmap)
 
 ---
 
-## 🛠️ טכנולוגיות וכלים
+## ✨ Key Features
 
-* **Frontend:** HTML5, CSS3, JavaScript (ES6+ Vanilla).
-* **Styling & Layout:** CSS Grid, Flexbox, CSS Variables, Google Fonts (Assistant, Amatic SC).
-* **Web APIs:**
-  * `localStorage` – ניהול ה-State והתמדת נתונים מקומית.
-  * `Web Speech API` (SpeechSynthesis) – הקראה קולית של תוכן המתכון.
-  * `FileReader API` – המרת תמונות שהועלו לפורמט Data URL (Base64).
-  * `HTML5 Audio API` – הזרמה ונגינה של מוזיקת רקע.
-* **Development Methodology:** פיתוח נתמך כלי AI לייעול קוד, אופטימיזציה של מבנה ה-DOM וייעול חוויית המשתמש.
+### 🔍 Recipe Management & Filtering
+* **Categorized Browsing:** Seamless navigation across categories including Meat, Dairy, Pareve, Soups, Cakes, and Desserts.
+* **Real-time Search:** Instant client-side filtering by recipe title or ingredients.
+* **Interactive Recipe Cards:** Engaging hover and click interactions for detailed recipe views.
+
+### 🛠️ Full Content Management (CRUD)
+* **Add Recipes:** Form interface supporting local image uploads processed directly in the browser via `FileReader API`.
+* **Edit & Delete:** Full editing capabilities for existing recipes or permanent deletion.
+* **Local Persistence:** Data persistence stored securely in `localStorage` to preserve user recipes across browser sessions.
+
+### 🔊 Multimedia & Interactive UX
+* **Voice Assistant (Text-to-Speech):** Hands-free cooking assistant reading out ingredients and preparation steps using `Web Speech API`.
+* **Background Music Player:** Ambient audio playback per recipe with play/mute controls.
+* **Instant Social Sharing:** One-click WhatsApp sharing integration for recipes.
+* **Engaging Community Features:** Interactive "Like" system and family comments section on every recipe card.
+
+### ⚙️ Customization & Control
+* **Theme Switcher (Dark / Light Mode):** Dynamic theme switching built with pure `CSS Variables`.
+* **Featured "Recipe of the Week":** Dedicated showcase banner protected with password controls.
 
 ---
 
-## 📐 ארכיטקטורת המערכת והממשק
+## 🛠️ Tech Stack & Tools
 
-האפליקציה מבוססת על ארכיטקטורת **Single Page Application (SPA)** ללא צורך ברענון הדף:
+* **Frontend Core:** HTML5, CSS3, JavaScript (ES6+ Vanilla).
+* **Styling & Layout:** CSS Grid, Flexbox, CSS Custom Properties (Variables), Google Fonts (Assistant, Amatic SC).
+* **Web APIs Utilized:**
+  * `localStorage` – Client-side data persistence and state management.
+  * `Web Speech API` (`SpeechSynthesis`) – Voice narration for accessibility and convenience.
+  * `FileReader API` – Asynchronous local file handling and Base64 conversion.
+  * `HTML5 Audio API` – Background music audio streaming.
+* **Development Methodology:** AI-assisted development for rapid prototyping, DOM performance optimization, and code refactoring.
+
+---
+
+## 📐 System Architecture
+
+The project follows a lightweight **Single Page Application (SPA)** architecture, running entirely client-side without full page reloads:
 
 ```text
-├── index.html               # מבנה ה-HTML, תצוגות המסכים (Screens) והמודאלים
-├── Styles (Embedded CSS)    # עיצוב רספונסיבי, ניהול Themes ומשתני עיצוב
-└── Scripts (Embedded JS)    # לוגיקת האפליקציה, CRUD, ניהול State ו-Web APIs
+├── index.html               # Semantic HTML markup, screen views, and modals
+├── Styles (Embedded CSS)    # Responsive design rules, themes, and CSS variables
+└── Scripts (Embedded JS)    # Core business logic, state management, CRUD, and Web APIs
